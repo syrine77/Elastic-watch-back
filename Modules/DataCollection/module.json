@@ -1,0 +1,11 @@
+{
+    "name": "DataCollection",
+    "alias": "datacollection",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\DataCollection\\Providers\\DataCollectionServiceProvider"
+    ],
+    "files": []
+}

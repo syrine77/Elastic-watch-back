@@ -1,0 +1,21 @@
+{
+    "User": true,
+    "Customer": true,
+    "Core": true,
+    "Site": true,
+    "Position": true,
+    "Indice": true,
+    "DeviceSerial": true,
+    "DeviceSerialHasIndex": true,
+    "Device": true,
+    "Espace": true,
+    "Country": true,
+    "Region": true,
+    "DataCollection": true,
+    "Notification": true,
+    "Subscription": true,
+    "Zones": true,
+    "SubDevice": true,
+    "SystemInfo": true,
+    "Pointage": true
+}

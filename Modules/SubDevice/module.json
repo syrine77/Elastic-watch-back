@@ -1,0 +1,11 @@
+{
+    "name": "SubDevice",
+    "alias": "subdevice",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SubDevice\\Providers\\SubDeviceServiceProvider"
+    ],
+    "files": []
+}

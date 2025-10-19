@@ -1,0 +1,11 @@
+{
+    "name": "Espace",
+    "alias": "espace",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Espace\\Providers\\EspaceServiceProvider"
+    ],
+    "files": []
+}

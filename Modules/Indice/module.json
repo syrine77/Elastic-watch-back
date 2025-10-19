@@ -1,0 +1,11 @@
+{
+    "name": "Indice",
+    "alias": "indice",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Indice\\Providers\\IndiceServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,3613 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "L5 OpenApi",
+        "description": "L5 Swagger OpenApi description",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/countries": {
+            "get": {
+                "tags": [
+                    "countries"
+                ],
+                "summary": "Get list of countries with pagination",
+                "description": "Returns list of countries with pagination",
+                "operationId": "fd244e5c1057aebd57b1fe7a0159fdf0",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "countries"
+                ],
+                "summary": "Store new country",
+                "description": "create country",
+                "operationId": "778bfeaee4373f00a2927a2a0b8b527a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/countries/all": {
+            "get": {
+                "tags": [
+                    "countries"
+                ],
+                "summary": "Get list of all countries",
+                "description": "Returns list of all countries with pagination",
+                "operationId": "7d9a60c77ba91c94188b1aaa29288165",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/countries/{id}": {
+            "get": {
+                "tags": [
+                    "countries"
+                ],
+                "summary": "Show country",
+                "description": "show country",
+                "operationId": "7e95604dc102e02c922d728dbaae117e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of country to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show country details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "countries"
+                ],
+                "summary": "Update country",
+                "description": "update country",
+                "operationId": "a6eb03bdca84cdf42a5dee10b23daa31",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of country to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "countries"
+                ],
+                "summary": "Delete country",
+                "description": "delete country",
+                "operationId": "d673ed4d159f644bfdcc5b1a9329bb43",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of country to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/customers": {
+            "get": {
+                "tags": [
+                    "customers"
+                ],
+                "summary": "Get list of cutomers with pagination",
+                "description": "Returns list of customers with pagination",
+                "operationId": "dd3ca2752131c5a8327d80371e5f40c7",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "customers"
+                ],
+                "summary": "Store new customer",
+                "description": "create customer",
+                "operationId": "9aec7a6665ba0659363a24c574f4a60b",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/customers/all": {
+            "get": {
+                "tags": [
+                    "customers"
+                ],
+                "summary": "Get list of all cutomers",
+                "description": "Returns list of all customers with pagination",
+                "operationId": "62e82ac9bd69b7cb057ed4feb193aada",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/customers/{id}": {
+            "get": {
+                "tags": [
+                    "customers"
+                ],
+                "summary": "Show customer",
+                "description": "show customer",
+                "operationId": "0eb375721cb628155b6a9dcfe9619960",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of customer to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show customer details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "customers"
+                ],
+                "summary": "Update customer",
+                "description": "update customer",
+                "operationId": "b53be0afea6783e3feb7bc36713c7321",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of customer to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "customers"
+                ],
+                "summary": "Delete customer",
+                "description": "delete customer",
+                "operationId": "4b9e6eb49d6249f9a19fcfa3db7ddcc7",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of customer to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/datacollection": {
+            "get": {
+                "tags": [
+                    "datacollection"
+                ],
+                "summary": "Get list of data with pagination",
+                "description": "Returns list of data with pagination",
+                "operationId": "6b0823027c48d39ed0ea669ec1939f51",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "datacollection"
+                ],
+                "summary": "Store new data",
+                "description": "create data",
+                "operationId": "572cce8c17eda14262cc2d0d3bb17f65",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [],
+                                "properties": {
+                                    "device_serial_number": {
+                                        "type": "string"
+                                    },
+                                    "ip": {
+                                        "type": "string"
+                                    },
+                                    "date_event": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "indice_id": {
+                                        "type": "string"
+                                    },
+                                    "capteur_id": {
+                                        "type": "string"
+                                    },
+                                    "position_id": {
+                                        "type": "string"
+                                    },
+                                    "valeur": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/datacollection/all": {
+            "get": {
+                "tags": [
+                    "datacollection"
+                ],
+                "summary": "Get list of all data",
+                "description": "Returns list of all data with pagination",
+                "operationId": "68855d252a32b569fd29ed8f9fe4e25a",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/datacollection/{id}": {
+            "get": {
+                "tags": [
+                    "datacollection"
+                ],
+                "summary": "Show data",
+                "description": "show data",
+                "operationId": "0729086f4282b94ba2589135a3be7aa2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of data to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show data details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "datacollection"
+                ],
+                "summary": "Update data",
+                "description": "update data",
+                "operationId": "fdfa4c4daa619ada5033fe29d4bfff5b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of data to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [],
+                                "properties": {
+                                    "device_serial_number": {
+                                        "type": "string"
+                                    },
+                                    "ip": {
+                                        "type": "string"
+                                    },
+                                    "date_event": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "indice_id": {
+                                        "type": "string"
+                                    },
+                                    "capteur_id": {
+                                        "type": "string"
+                                    },
+                                    "position_id": {
+                                        "type": "string"
+                                    },
+                                    "valeur": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "datacollection"
+                ],
+                "summary": "Delete data",
+                "description": "delete data",
+                "operationId": "f66d3a523502cc202ee862bc07fc0387",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of data to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/devices": {
+            "get": {
+                "tags": [
+                    "Device"
+                ],
+                "summary": "Get list of devices with pagination",
+                "description": "Returns list of Device with pagination",
+                "operationId": "a3010c4954187ddd848d622b6fc9a329",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Device"
+                ],
+                "summary": "Store new Device",
+                "description": "create Device",
+                "operationId": "001fc3565176c78884e2e3fb07c9fc7a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "device_serial_id",
+                                    "mise_en prod",
+                                    "add_mac",
+                                    "etat_id"
+                                ],
+                                "properties": {
+                                    "device_serial_id": {
+                                        "type": "integer"
+                                    },
+                                    "mise_en_prod": {
+                                        "type": "string",
+                                        "format": "Y-m-d",
+                                        "example": ""
+                                    },
+                                    "add_mac": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    },
+                                    "etat_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/devices/all": {
+            "get": {
+                "tags": [
+                    "Device"
+                ],
+                "summary": "Get list of all devices",
+                "description": "Returns list of all Device with pagination",
+                "operationId": "e04bf1c9e8363a4b16e164db3718621b",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/devices/{id}": {
+            "get": {
+                "tags": [
+                    "Device"
+                ],
+                "summary": "Show Device",
+                "description": "show Device",
+                "operationId": "d002d66567f6998f4f64649f797f7ce0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of Device to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show Device details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Device"
+                ],
+                "summary": "Update Device",
+                "description": "update Device",
+                "operationId": "fdf80aecae226fb85b95c9ba57f8d84d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of Device to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "device_serial_id",
+                                    "mise_en_prod",
+                                    "add_mac",
+                                    "etat_id"
+                                ],
+                                "properties": {
+                                    "device_serial_id": {
+                                        "type": "integer"
+                                    },
+                                    "mise_en_prod": {
+                                        "type": "string",
+                                        "format": "Y-m-d",
+                                        "example": ""
+                                    },
+                                    "add_mac": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    },
+                                    "etat_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Device"
+                ],
+                "summary": "Delete Device",
+                "description": "delete Device",
+                "operationId": "f978665fe8e71d87e2ab1c520c131750",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of Device to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/device_etats": {
+            "get": {
+                "tags": [
+                    "device etats"
+                ],
+                "summary": "Get list of device etats  with pagination",
+                "description": "Returns list of device etats with pagination",
+                "operationId": "ad2ca70b59e578735d898a1f55c84be8",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "device etats"
+                ],
+                "summary": "Store new etat device",
+                "description": "create etat device",
+                "operationId": "cd771655985b5f70102ae6aba2e3661d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/device_etats/all": {
+            "get": {
+                "tags": [
+                    "device etats"
+                ],
+                "summary": "Get list of all etats  device",
+                "description": "Returns list of all etats device with pagination",
+                "operationId": "dac255ef17734a91f86ab7f76e037aa0",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/device_etats/{id}": {
+            "get": {
+                "tags": [
+                    "device etats"
+                ],
+                "summary": "Show etat device",
+                "description": "show etat device",
+                "operationId": "3346c3d727a8660d13ffe03b29c6285f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of etat device to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show espace details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "device etats"
+                ],
+                "summary": "Update etat device",
+                "description": "update etat device",
+                "operationId": "dc66f714561cf61622782b88d1415f20",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of etat device to update",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "device etats"
+                ],
+                "summary": "Delete etat device",
+                "description": "delete etat device",
+                "operationId": "cd9b629ba9fff1f7af249728f5c5617d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of etat device to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/DeviceSerial": {
+            "get": {
+                "tags": [
+                    "DeviceSerial"
+                ],
+                "summary": "Get list of DeviceSerial with pagination",
+                "description": "Returns list of DeviceSerial with pagination",
+                "operationId": "087796c8460c01426a432fe54e29d43e",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "DeviceSerial"
+                ],
+                "summary": "Store new DeviceSerial",
+                "description": "create DeviceSerial",
+                "operationId": "bf94d6a7d40b78d7cf690c0b3e779cf5",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/DeviceSerial/all": {
+            "get": {
+                "tags": [
+                    "DeviceSerial"
+                ],
+                "summary": "Get list of all DeviceSerial",
+                "description": "Returns list of all DeviceSerial with pagination",
+                "operationId": "c97288217341cff86a8b4dc1476cc8d4",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/DeviceSerial/{id}": {
+            "get": {
+                "tags": [
+                    "DeviceSerial"
+                ],
+                "summary": "Show DeviceSerial",
+                "description": "show DeviceSerial",
+                "operationId": "606e5f5263b472ed56fe276978693c01",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of DeviceSerial to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show DeviceSerial details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "DeviceSerial"
+                ],
+                "summary": "Update DeviceSerial",
+                "description": "update DeviceSerial",
+                "operationId": "1697054c675512b0e14341233f9c786d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of DeviceSerial to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "DeviceSerial"
+                ],
+                "summary": "Delete DeviceSerial",
+                "description": "delete DeviceSerial",
+                "operationId": "2c1fd1adc1906ba642d9fe2e88aefb74",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of DeviceSerial to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/DeviceSerialHasIndex": {
+            "get": {
+                "tags": [
+                    "DeviceSerialHasIndex"
+                ],
+                "summary": "Get list of cutomers with pagination",
+                "description": "Returns list of DeviceSerialHasIndex with pagination",
+                "operationId": "41f5a1b50bf4ce35a415ca6aa14e370e",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "DeviceSerialHasIndex"
+                ],
+                "summary": "Store new DeviceSerialHasIndex",
+                "description": "create DeviceSerialHasIndex",
+                "operationId": "3b52f101216f60d8cacdfef71427a715",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "device_serial_id",
+                                    "indice_id"
+                                ],
+                                "properties": {
+                                    "device_serial_id": {
+                                        "type": "integer",
+                                        "format": "integer",
+                                        "example": ""
+                                    },
+                                    "indice_id": {
+                                        "type": "integer",
+                                        "format": "integer",
+                                        "example": ""
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/DeviceSerialHasIndex/all": {
+            "get": {
+                "tags": [
+                    "DeviceSerialHasIndex"
+                ],
+                "summary": "Get list of all cutomers",
+                "description": "Returns list of all DeviceSerialHasIndex with pagination",
+                "operationId": "674b83077c5345734c464479863c1e80",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/DeviceSerialHasIndex/{id}": {
+            "get": {
+                "tags": [
+                    "DeviceSerialHasIndex"
+                ],
+                "summary": "Show DeviceSerialHasIndex",
+                "description": "show DeviceSerialHasIndex",
+                "operationId": "d86944e1fa223d57b918f01c47c4a3ba",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of DeviceSerialHasIndex to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show DeviceSerialHasIndex details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "DeviceSerialHasIndex"
+                ],
+                "summary": "Update DeviceSerialHasIndex",
+                "description": "update DeviceSerialHasIndex",
+                "operationId": "7b2968390cc1b0876d6a16eb3ef5428f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of DeviceSerialHasIndex to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "device_serial_id",
+                                    "indice_id"
+                                ],
+                                "properties": {
+                                    "device_serial_id": {
+                                        "type": "integer",
+                                        "format": "integer",
+                                        "example": ""
+                                    },
+                                    "indice_id": {
+                                        "type": "integer",
+                                        "format": "integer",
+                                        "example": ""
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "DeviceSerialHasIndex"
+                ],
+                "summary": "Delete DeviceSerialHasIndex",
+                "description": "delete DeviceSerialHasIndex",
+                "operationId": "f8eed15167e1c86a9868d1d47c84f808",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of DeviceSerialHasIndex to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/espace": {
+            "get": {
+                "tags": [
+                    "espaces"
+                ],
+                "summary": "Get list of espaces with pagination",
+                "description": "Returns list of espaces with pagination",
+                "operationId": "d5aec6f133fdef3391b92d9cfe2d5ca8",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "espaces"
+                ],
+                "summary": "Store new espace",
+                "description": "create espace",
+                "operationId": "365b01abe3a769b984a107cf2bf7c8fe",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "designation",
+                                    "site_id",
+                                    "nature_id"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string"
+                                    },
+                                    "site_id": {
+                                        "type": "integer"
+                                    },
+                                    "nature_id": {
+                                        "type": "integer"
+                                    },
+                                    "maps": {
+                                        "type": "string"
+                                    },
+                                    "plan": {
+                                        "description": "file to upload",
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/espace/all": {
+            "get": {
+                "tags": [
+                    "espaces"
+                ],
+                "summary": "Get list of all espaces",
+                "description": "Returns list of all espaces with pagination",
+                "operationId": "11d1bf80cdfa064a049aae38e334b5e4",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/espace/{id}": {
+            "get": {
+                "tags": [
+                    "espaces"
+                ],
+                "summary": "Show espace",
+                "description": "show espace",
+                "operationId": "38d182031d65f0b85d2945f1e5d2d285",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of espace to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show espace details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "espaces"
+                ],
+                "summary": "Update espace",
+                "description": "update espace",
+                "operationId": "7aaf56db5910bef56eaf6ee5c2f121e6",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of espace to update",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "designation",
+                                    "site_id",
+                                    "nature_id"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string"
+                                    },
+                                    "site_id": {
+                                        "type": "integer"
+                                    },
+                                    "nature_id": {
+                                        "type": "integer"
+                                    },
+                                    "maps": {
+                                        "type": "string"
+                                    },
+                                    "plan": {
+                                        "description": "file to upload",
+                                        "type": "file",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "espaces"
+                ],
+                "summary": "Delete espace",
+                "description": "delete espace",
+                "operationId": "278fee03ed1ac8d269c569a5dd70107d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of espace to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/natures": {
+            "get": {
+                "tags": [
+                    "natures"
+                ],
+                "summary": "Get list of natures with pagination",
+                "description": "Returns list of natures with pagination",
+                "operationId": "69349f35f44040e908427243f8919c94",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "natures"
+                ],
+                "summary": "Store new nature",
+                "description": "create nature",
+                "operationId": "86032485f5401beed76c644fef0d74c7",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "type"
+                                ],
+                                "properties": {
+                                    "type": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/natures/all": {
+            "get": {
+                "tags": [
+                    "natures"
+                ],
+                "summary": "Get list of all natures",
+                "description": "Returns list of all natures with pagination",
+                "operationId": "a3cce4607f9536c5de0b7bc4e8a4c512",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/natures/{id}": {
+            "get": {
+                "tags": [
+                    "natures"
+                ],
+                "summary": "Show nature",
+                "description": "show nature",
+                "operationId": "3eaf97a216873092d98c167f25f67230",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of nature to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show espace details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "natures"
+                ],
+                "summary": "Update nature",
+                "description": "update nature",
+                "operationId": "6437e2aad38a34b3e42f4949b5ace022",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of nature to update",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "type"
+                                ],
+                                "properties": {
+                                    "type": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "natures"
+                ],
+                "summary": "Delete nature",
+                "description": "delete nature",
+                "operationId": "508ae3960320c26c3cab5543e4768e5b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of nature to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/Indice": {
+            "get": {
+                "tags": [
+                    "Indice"
+                ],
+                "summary": "Get list of cutomers with pagination",
+                "description": "Returns list of Indice with pagination",
+                "operationId": "63431305db84e4f0238db6774598edb2",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Indice"
+                ],
+                "summary": "Store new Indice",
+                "description": "create Indice",
+                "operationId": "19f51932efa52e454da00ae6681b1e4c",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation",
+                                    "symbole",
+                                    "valeur"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    },
+                                    "symbole": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    },
+                                    "valeur": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/Indice/all": {
+            "get": {
+                "tags": [
+                    "Indice"
+                ],
+                "summary": "Get list of all cutomers",
+                "description": "Returns list of all Indice with pagination",
+                "operationId": "6d609f3a28ee574417ac0362a1ed2be6",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/Indice/{id}": {
+            "get": {
+                "tags": [
+                    "Indice"
+                ],
+                "summary": "Show Indice",
+                "description": "show Indice",
+                "operationId": "09b8ed7ecf700137fe90d895b3e772a1",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of Indice to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show Indice details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Indice"
+                ],
+                "summary": "Update Indice",
+                "description": "update Indice",
+                "operationId": "0f3a9a4261c9bfbaab314f0535c4e6fc",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of Indice to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation",
+                                    "symbole",
+                                    "valeur"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    },
+                                    "symbole": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    },
+                                    "valeur": {
+                                        "type": "string",
+                                        "format": "string",
+                                        "example": ""
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Indice"
+                ],
+                "summary": "Delete Indice",
+                "description": "delete Indice",
+                "operationId": "dd2df56acde697e1cecdacbeb506136e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of Indice to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/notifications": {
+            "get": {
+                "tags": [
+                    "notifications"
+                ],
+                "summary": "Get list of notifications with pagination",
+                "description": "Returns list of notifications with pagination",
+                "operationId": "17461e0bd5c21ee62eecdc88225b888f",
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/positions": {
+            "get": {
+                "tags": [
+                    "positions"
+                ],
+                "summary": "Get list of positions with pagination",
+                "description": "Returns list of positions with pagination",
+                "operationId": "6b3cfd407a86477b6489f46e01394cde",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "positions"
+                ],
+                "summary": "Store new position",
+                "description": "create position",
+                "operationId": "98a1b9154ce47b8fca0a310d39f558b4",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "espace_id"
+                                ],
+                                "properties": {
+                                    "espace_id": {
+                                        "type": "integer"
+                                    },
+                                    "pos_x": {
+                                        "type": "string"
+                                    },
+                                    "pos_y": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/positions/all": {
+            "get": {
+                "tags": [
+                    "positions"
+                ],
+                "summary": "Get list of all positions",
+                "description": "Returns list of all positions with pagination",
+                "operationId": "5f22ce68c16fd21b7880c82fdc150548",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/positions/{id}": {
+            "get": {
+                "tags": [
+                    "positions"
+                ],
+                "summary": "Show position",
+                "description": "show position",
+                "operationId": "2cfa4089999bf590c72fe6662b705ac3",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of position to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show position details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "positions"
+                ],
+                "summary": "Update position",
+                "description": "update position",
+                "operationId": "3b9412d51d7796249b60f428d73b950e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of position to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [],
+                                "properties": {
+                                    "espace_id": {
+                                        "type": "integer"
+                                    },
+                                    "pos_x": {
+                                        "type": "string"
+                                    },
+                                    "pos_y": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "positions"
+                ],
+                "summary": "Delete position",
+                "description": "delete position",
+                "operationId": "72432f4d17f9c98463623cf4433902ff",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of position to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/position_device": {
+            "get": {
+                "tags": [
+                    "position has device"
+                ],
+                "summary": "Get list of position devices with pagination",
+                "description": "Returns list of position devices with pagination",
+                "operationId": "45f104d30a9ce830b4ee95a97fc57e03",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "position has device"
+                ],
+                "summary": "Store new position",
+                "description": "create position device",
+                "operationId": "dc031211f40bbd830052e371a1285ac1",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "position_id",
+                                    "device_id"
+                                ],
+                                "properties": {
+                                    "position_id": {
+                                        "type": "integer"
+                                    },
+                                    "device_id": {
+                                        "type": "integer"
+                                    },
+                                    "date_affectation": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/position_device/all": {
+            "get": {
+                "tags": [
+                    "position has device"
+                ],
+                "summary": "Get list of all positions",
+                "description": "Returns list of all positions with pagination",
+                "operationId": "c6074119b7ed52478a1c57a947ebd201",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/position_device/{id}": {
+            "get": {
+                "tags": [
+                    "position has device"
+                ],
+                "summary": "Show position device",
+                "description": "show position device",
+                "operationId": "5e702fb1a1b264979153d6a64f030d86",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of position device to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show espace details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "position has device"
+                ],
+                "summary": "Update espace",
+                "description": "update position device",
+                "operationId": "dbb7eb202cf15b7675daac18ac0bf55d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of position devicr to update",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "position_id",
+                                    "device_id"
+                                ],
+                                "properties": {
+                                    "position_id": {
+                                        "type": "integer"
+                                    },
+                                    "device_id": {
+                                        "type": "integer"
+                                    },
+                                    "date_affectation": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "position has device"
+                ],
+                "summary": "Delete position device",
+                "description": "delete position device",
+                "operationId": "ea5da5dfb82067cc2453f0be97899b6a",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of position device to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/positionsHasIndices": {
+            "get": {
+                "tags": [
+                    "positionsHasIndices"
+                ],
+                "summary": "Get list of positionsHasIndices with pagination",
+                "description": "Returns list of positionsHasIndices with pagination",
+                "operationId": "99cbcb6c38d00ce8c3d20ef19751f5a8",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "positionsHasIndices"
+                ],
+                "summary": "Store new positionHasIndices",
+                "description": "create positionHasIndices",
+                "operationId": "f39b0fb2097a135955984cdd356f974c",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "position_id",
+                                    "indice_id"
+                                ],
+                                "properties": {
+                                    "position_id": {
+                                        "type": "integer"
+                                    },
+                                    "indice_id": {
+                                        "type": "integer"
+                                    },
+                                    "min_val": {
+                                        "type": "string"
+                                    },
+                                    "max_val": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/positionsHasIndices/all": {
+            "get": {
+                "tags": [
+                    "positionsHasIndices"
+                ],
+                "summary": "Get list of all positionsHasIndices",
+                "description": "Returns list of all positionsHasIndices with pagination",
+                "operationId": "3180949f2615668b96c185d72472c9bf",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/positionsHasIndices/{id}": {
+            "get": {
+                "tags": [
+                    "positionsHasIndices"
+                ],
+                "summary": "Show positionHasIndices",
+                "description": "show positionHasIndices",
+                "operationId": "e77f74599fd99094dfa4141fa62d4599",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of positionHasIndices to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show positionHasIndices details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "positionsHasIndices"
+                ],
+                "summary": "Update positionHasIndices",
+                "description": "update positionHasIndices",
+                "operationId": "dead973ab160ee94e8d06dceae4a026c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of positionHasIndices to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "position_id",
+                                    "indice_id"
+                                ],
+                                "properties": {
+                                    "position_id": {
+                                        "type": "integer"
+                                    },
+                                    "indice_id": {
+                                        "type": "integer"
+                                    },
+                                    "min_val": {
+                                        "type": "string"
+                                    },
+                                    "max_val": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "positionsHasIndices"
+                ],
+                "summary": "Delete positionHasIndices",
+                "description": "delete positionHasIndices",
+                "operationId": "7e3042324acc14f52dd5ffc019b84885",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of positionHasIndices to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/regions": {
+            "get": {
+                "tags": [
+                    "regions"
+                ],
+                "summary": "Get list of regions with pagination",
+                "description": "Returns list of regions with pagination",
+                "operationId": "e2a0988524a79f16822b63fd49aa7510",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "regions"
+                ],
+                "summary": "Store new region",
+                "description": "create region",
+                "operationId": "05ad3b435d841f229465d3899cbf7be2",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation",
+                                    "country_id"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string"
+                                    },
+                                    "country_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/regions/all": {
+            "get": {
+                "tags": [
+                    "regions"
+                ],
+                "summary": "Get list of all regions",
+                "description": "Returns list of all regions with pagination",
+                "operationId": "492a08ac48c675909c29249c434cfc42",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/regions/{id}": {
+            "get": {
+                "tags": [
+                    "regions"
+                ],
+                "summary": "Show region",
+                "description": "show region",
+                "operationId": "aef6690741eac416be9c6dc86cc8f80c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of region to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show region details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "regions"
+                ],
+                "summary": "Update region",
+                "description": "update region",
+                "operationId": "16baf3a3d67a00b2bdca168a00b67eb8",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of region to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation",
+                                    "country_id"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string"
+                                    },
+                                    "country_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "regions"
+                ],
+                "summary": "Delete region",
+                "description": "delete region",
+                "operationId": "c2d54d5a275500948298b5afc29a3c7b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of region to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/sites": {
+            "get": {
+                "tags": [
+                    "sites"
+                ],
+                "summary": "Get list of sites with pagination",
+                "description": "Returns list of sites with pagination",
+                "operationId": "003f966563eeb72123529bc339750c09",
+                "parameters": [
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "number of result per page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "sites"
+                ],
+                "summary": "Store new site",
+                "description": "create site",
+                "operationId": "0df264b9abe15f3c6f620f14f6cd8859",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation",
+                                    "customer_id",
+                                    "region_id",
+                                    "country_id"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string"
+                                    },
+                                    "customer_id": {
+                                        "type": "integer"
+                                    },
+                                    "region_id": {
+                                        "type": "integer"
+                                    },
+                                    "country_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/sites/all": {
+            "get": {
+                "tags": [
+                    "sites"
+                ],
+                "summary": "Get list of all sites",
+                "description": "Returns list of all sites with pagination",
+                "operationId": "46de81ad5513706dd7c89e8c3a711712",
+                "parameters": [
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "description": "sort of result, variable - ordre, exemple = created_at-desc",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "filter",
+                        "in": "query",
+                        "description": "param to search %Like%",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        },
+        "/api/sites/{id}": {
+            "get": {
+                "tags": [
+                    "sites"
+                ],
+                "summary": "Show site",
+                "description": "show site",
+                "operationId": "8bad9881ed7b16af6ce1cc9ce5fa5016",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of site to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show site details"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "sites"
+                ],
+                "summary": "Update site",
+                "description": "update site",
+                "operationId": "291423d2e2962a176be676c85ebb5771",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of site to show",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "designation",
+                                    "customer_id",
+                                    "region_id",
+                                    "country_id"
+                                ],
+                                "properties": {
+                                    "designation": {
+                                        "type": "string"
+                                    },
+                                    "customer_id": {
+                                        "type": "integer"
+                                    },
+                                    "region_id": {
+                                        "type": "integer"
+                                    },
+                                    "country_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "created with sucess",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "sites"
+                ],
+                "summary": "Delete site",
+                "description": "delete site",
+                "operationId": "970d91ea1c379b2dd5baf2118ab77f03",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "id of site to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": ""
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "Successful operation"
+                    }
+                }
+            }
+        }
+    }
+}

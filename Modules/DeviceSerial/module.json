@@ -1,0 +1,11 @@
+{
+    "name": "DeviceSerial",
+    "alias": "deviceserial",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\DeviceSerial\\Providers\\DeviceSerialServiceProvider"
+    ],
+    "files": []
+}

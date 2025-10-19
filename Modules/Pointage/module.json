@@ -1,0 +1,11 @@
+{
+    "name": "Pointage",
+    "alias": "pointage",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Pointage\\Providers\\PointageServiceProvider"
+    ],
+    "files": []
+}

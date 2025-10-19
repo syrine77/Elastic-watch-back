@@ -1,0 +1,11 @@
+{
+    "name": "DeviceSerialHasIndex",
+    "alias": "deviceserialhasindex",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\DeviceSerialHasIndex\\Providers\\DeviceSerialHasIndexServiceProvider"
+    ],
+    "files": []
+}
